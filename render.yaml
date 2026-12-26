@@ -2,14 +2,17 @@ services:
   - type: web
     name: krikbuzz-live-api
     runtime: docker
+    region: ohio
+    plan: free
     dockerfilePath: ./apps/api/Dockerfile
     dockerContext: .
-    plan: starter
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PORT
+        value: "10000"
       - key: INSTANCE_ID
         value: render-api-1
       - key: DATABASE_URL
@@ -35,12 +38,12 @@ services:
       - key: LLM_PROVIDER
         value: none
       - key: LLM_API_KEY
-        sync: false
+        value: ""
       - key: LLM_MODEL
         value: gemini-2.0-flash
       - key: VAPID_PUBLIC_KEY
-        sync: false
+        value: ""
       - key: VAPID_PRIVATE_KEY
-        sync: false
+        value: ""
       - key: VAPID_SUBJECT
         value: mailto:admin@krikbuzz.live
